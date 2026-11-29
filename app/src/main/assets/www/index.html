@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <title>İskorpit NiFi</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="shade"></div>
+
+  <div id="boot"><pre id="bootlog"></pre><div class="boot-skip">tap ▸ skip</div></div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="glitch" data-t="İskorpit NiFi">İskorpit NiFi</span>
+      <small id="crumb"><i id="dot" class="dot"></i><span id="crumbTxt">iskorpit@nifi:~$</span></small>
+    </div>
+    <button id="langBtn" class="icon-btn lang-btn" aria-label="Language"></button>
+    <button id="termuxBtn" class="icon-btn" aria-label="Termux"></button>
+  </header>
+
+  <main id="main">
+    <!-- ======================= TERMINAL ======================= -->
+    <section id="p-term" class="pane on">
+      <div id="out" class="mono"></div>
+      <div class="keys" id="keys">
+        <button data-k="tab">Tab</button>
+        <button data-k="up">↑</button>
+        <button data-k="down">↓</button>
+        <button data-k="ctrlc" class="red">^C</button>
+        <button data-k="clear">clr</button>
+        <button data-k="ins" data-v="-">-</button>
+        <button data-k="ins" data-v="/">/</button>
+        <button data-k="ins" data-v="|">|</button>
+        <button data-k="ins" data-v="$">$</button>
+        <button data-k="ins" data-v="&quot;">"</button>
+        <button data-k="ins" data-v="~">~</button>
+        <button data-k="ins" data-v="&amp;&amp; ">&amp;&amp;</button>
+      </div>
+      <form id="inForm" class="inrow" autocomplete="off">
+        <span id="prompt" class="mono">$</span>
+        <input id="in" class="mono" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+        <button type="submit" class="send" aria-label="Run"><i data-ico="send"></i></button>
+      </form>
+    </section>
+
+    <!-- ======================= KOMUTLAR ======================= -->
+    <section id="p-cmds" class="pane">
+      <div class="cmd-head">
+        <div class="search"><i data-ico="search"></i><input id="q" type="search" autocomplete="off"></div>
+        <div id="chips" class="chips"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div id="cmdList" class="cmd-list"></div>
+    </section>
+
+    <!-- ======================= NIFI ======================= -->
+    <section id="p-nifi" class="pane">
+      <div class="card">
+        <h3><i data-ico="plug"></i><span data-i="n_conn"></span></h3>
+        <label class="fld"><span data-i="n_url"></span><input id="fUrl" type="url" placeholder="https://192.168.1.10:8443" autocapitalize="off" spellcheck="false"></label>
+        <div class="two">
+          <label class="fld"><span data-i="n_user"></span><input id="fUser" type="text" autocapitalize="off" spellcheck="false"></label>
+          <label class="fld"><span data-i="n_pass"></span><span class="pw"><input id="fPass" type="password"><button type="button" id="pwEye" class="eye"><i data-ico="eye"></i></button></span></label>
+        </div>
+        <label class="sw"><input id="fInsec" type="checkbox"><i></i><span data-i="n_insec"></span></label>
+        <details class="more">
+          <summary>Registry · Termux</summary>
+          <label class="fld"><span data-i="n_reg"></span><input id="fReg" type="url" placeholder="http://192.168.1.10:18080" autocapitalize="off" spellcheck="false"></label>
+          <label class="fld"><span data-i="n_ver"></span><input id="fVer" type="text" placeholder="2.10.0" autocapitalize="off" spellcheck="false"></label>
+        </details>
+        <div class="btns">
+          <button id="bConnect" class="btn pri"><span data-i="n_connect"></span></button>
+          <button id="bPort" class="btn"><span data-i="n_port"></span></button>
+          <button id="bLogout" class="btn ghost"><span data-i="n_disconnect"></span></button>
+        </div>
+        <div id="connInfo" class="conn-info"></div>
+        <p class="tip" data-i="n_tip"></p>
+      </div>
+
+      <div id="dash" hidden>
+        <div class="card">
+          <h3><i data-ico="pulse"></i><span data-i="n_status"></span><button id="bRefresh" class="mini"><i data-ico="refresh"></i></button></h3>
+          <div class="tiles" id="tiles"></div>
+        </div>
+        <div class="card">
+          <h3><i data-ico="box"></i><span data-i="n_pgs"></span></h3>
+          <div id="pgs" class="pgs"></div>
+        </div>
+        <div class="card">
+          <h3><i data-ico="bell"></i><span data-i="n_bull"></span></h3>
+          <div id="bulls" class="bulls"></div>
+        </div>
+        <div class="card">
+          <h3><i data-ico="chip"></i><span data-i="n_sys"></span></h3>
+          <div id="sys" class="sys"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= AYARLAR ======================= -->
+    <section id="p-set" class="pane">
+      <div class="card">
+        <h3><i data-ico="globe"></i><span data-i="s_lang"></span></h3>
+        <div id="langGrid" class="lang-grid"></div>
+      </div>
+      <div class="card">
+        <h3><i data-ico="image"></i><span data-i="s_bg"></span></h3>
+        <div id="bgGrid" class="bg-grid"></div>
+        <button id="bgPick" class="btn"><span data-i="s_bg_pick"></span></button>
+        <input type="file" id="bgFile" accept="image/*" hidden>
+        <label class="rng"><span data-i="s_dim"></span><input id="rDim" type="range" min="0" max="90" step="5"></label>
+        <label class="rng"><span data-i="s_blur"></span><input id="rBlur" type="range" min="0" max="12" step="1"></label>
+        <label class="rng"><span data-i="s_font"></span><input id="rFont" type="range" min="11" max="18" step="1"></label>
+      </div>
+      <div class="card">
+        <h3><i data-ico="term"></i><span data-i="s_termux"></span></h3>
+        <p class="tip" data-i="s_termux_txt"></p>
+        <div class="btns">
+          <button id="txOpen" class="btn"><span data-i="s_tx_open"></span></button>
+          <button id="txAllow" class="btn"><span data-i="s_tx_allow"></span></button>
+        </div>
+      </div>
+      <div class="card">
+        <h3><i data-ico="phone"></i><span data-i="s_dev"></span></h3>
+        <div id="devInfo" class="sys"></div>
+      </div>
+      <div class="card">
+        <h3><i data-ico="info"></i><span data-i="s_about"></span></h3>
+        <p class="tip" data-i="s_about_txt"></p>
+        <div class="btns">
+          <button id="bClearHist" class="btn ghost"><span data-i="s_clear_hist"></span></button>
+          <button id="bReset" class="btn danger"><span data-i="s_reset"></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-tab="term" class="on"><i data-ico="term"></i><span data-i="tab_term"></span></button>
+    <button data-tab="cmds"><i data-ico="list"></i><span data-i="tab_cmds"></span></button>
+    <button data-tab="nifi"><i data-ico="flow"></i><span data-i="tab_nifi"></span></button>
+    <button data-tab="set"><i data-ico="gear"></i><span data-i="tab_set"></span></button>
+  </nav>
+
+  <div id="langModal" class="modal" hidden>
+    <div class="sheet">
+      <h3 id="langTitle">Dil seç · Choose language</h3>
+      <div id="langModalGrid" class="lang-grid"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="i18n.js"></script>
+  <script src="cmds.js"></script>
+  <script src="nifi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

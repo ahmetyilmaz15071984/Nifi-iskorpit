@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">İskorpit NiFi</string>
+    <color name="nf_black">#000000</color>
+    <color name="nf_accent">#3FD9FF</color>
+    <style name="NfTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nf_black</item>
+        <item name="android:statusBarColor">@color/nf_black</item>
+        <item name="android:navigationBarColor">@color/nf_black</item>
+        <item name="android:colorAccent">@color/nf_accent</item>
+        <item name="android:colorPrimary">@color/nf_black</item>
+        <item name="android:colorPrimaryDark">@color/nf_black</item>
+    </style>
+</resources>
